@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import Icon from "./Icon";
+import { SeoLaptop, AgentsLaptop, ConsultingLaptop, SoftwareLaptop } from "./ServiceLaptopScreens";
 
 /**
  * Sample client screens shown inside the Services device mockup.
  * Laptop screens are authored at 960×564 (below the browser bar), phone screens at 300×~580.
  * Businesses shown are fictional examples.
  */
-export type ScreenId = "web" | "seo" | "agents" | "consulting";
+export type ScreenId = "web" | "seo" | "agents" | "software" | "consulting";
 
 const ORANGE = "#FF5E1A";
 
@@ -66,10 +67,22 @@ function WebLaptop() {
           </div>
         </div>
         <div className="relative">
-          <div className="h-[300px] rounded-[28px] bg-[linear-gradient(140deg,#FFD9C2,#FF9A6B_55%,#FF5E1A)]">
-            <Icon icon="solar:smile-circle-linear" size={150} className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 text-white/70" />
+          <div className="relative h-[320px] overflow-hidden rounded-[28px] bg-[#EAD9CA]">
+            <img
+              src="/images/bloom-dental-clinic.webp"
+              alt="Dentist and smiling patient in a bright, welcoming dental clinic"
+              width={1000}
+              height={667}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent px-5 pb-4 pt-12 text-white">
+              <p className="text-[13px] font-semibold">A little care. A brighter smile.</p>
+              <p className="mt-0.5 text-[11px] text-white/85">Welcome to Bloom Dental</p>
+            </div>
           </div>
-          <div className="absolute -left-6 bottom-[150px] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg">
+          <div className="absolute -left-6 top-[180px] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg">
             <span className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-emerald-500 text-[13px] font-bold text-emerald-600">
               100
             </span>
@@ -142,12 +155,6 @@ function WebPhone() {
 
 /* ───────────────────────── Local SEO & AEO ───────────────────────── */
 
-const listings = [
-  { name: "Bloom Dental Studio", rating: "4.9", count: "312", tag: "Open · Closes 8 PM", top: true },
-  { name: "Ayala Smile Clinic", rating: "4.6", count: "158", tag: "Open · Closes 6 PM" },
-  { name: "Legaspi Dental Care", rating: "4.4", count: "97", tag: "Closes soon" },
-];
-
 /** `className` must set position (relative/absolute) and size. */
 function MapTile({ className }: { className: string }) {
   return (
@@ -169,68 +176,6 @@ function MapTile({ className }: { className: string }) {
           style={{ left: p.l, top: p.t, color: p.top ? ORANGE : "#94A3B8" }}
         />
       ))}
-    </div>
-  );
-}
-
-function SeoLaptop() {
-  return (
-    <div className="flex h-full flex-col px-10 py-6">
-      <div className="flex h-11 w-[560px] items-center gap-3 rounded-full border border-slate-200 px-5 text-[14px] shadow-sm">
-        <Icon icon="solar:magnifer-linear" size={17} className="text-slate-400" />
-        best dentist in makati open today
-        <Icon icon="solar:microphone-3-linear" size={17} className="ml-auto text-slate-400" />
-      </div>
-      <div className="mt-6 grid flex-1 grid-cols-[1.15fr_1fr] gap-6">
-        <div className="rounded-2xl bg-gradient-to-br from-orange-50 to-rose-50 p-5">
-          <span className="flex items-center gap-2 text-[13px] font-semibold">
-            <Icon icon="solar:stars-bold" size={17} style={{ color: ORANGE }} /> AI Overview
-          </span>
-          <p className="mt-3 text-[14px] leading-relaxed text-slate-700">
-            For a highly rated dentist in Makati that is open today, <b className="text-slate-900">Bloom Dental Studio</b> on Legaspi
-            Street stands out with a <b>4.9★ rating from 312 reviews</b>, same-day cleanings and online booking. Prices start at
-            ₱1,200 for a cleaning and checkup.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {["bloomdental.ph", "bloomdental.ph/prices", "Business profile"].map((c) => (
-              <span key={c} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] text-slate-600 shadow-sm">
-                <span className="h-3.5 w-3.5 rounded-full" style={{ background: ORANGE }} />
-                {c}
-              </span>
-            ))}
-          </div>
-          <div className="mt-5 space-y-2 border-t border-orange-100 pt-4 text-[12px] text-slate-600">
-            <p className="flex items-center gap-2">
-              <Icon icon="solar:check-circle-bold" size={14} className="text-emerald-500" /> Cited by ChatGPT, Gemini & Perplexity
-            </p>
-            <p className="flex items-center gap-2">
-              <Icon icon="solar:check-circle-bold" size={14} className="text-emerald-500" /> LocalBusiness schema + llms.txt detected
-            </p>
-          </div>
-        </div>
-        <div className="overflow-hidden rounded-2xl border border-slate-200">
-          <MapTile className="relative h-[170px]" />
-          {listings.map((l, i) => (
-            <div
-              key={l.name}
-              className={`flex items-center gap-3 border-t border-slate-100 px-4 py-3 ${l.top ? "bg-orange-50/70" : ""}`}
-            >
-              <span
-                className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold"
-                style={l.top ? { background: ORANGE, color: "#fff" } : { background: "#F1F5F9" }}
-              >
-                {i + 1}
-              </span>
-              <span className="text-[12px] leading-tight">
-                <b className="block text-[13px]">{l.name}</b>
-                <span className="text-slate-500">
-                  {l.rating} ★ ({l.count}) · {l.tag}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
@@ -274,95 +219,6 @@ function SeoPhone() {
 }
 
 /* ───────────────────────── AI Agents & Automation ───────────────────────── */
-
-const leads = [
-  { n: "Andrea Santos", ch: "Messenger", s: "Trial class", d: "₱350", paid: true, sync: "Sheets" },
-  { n: "Marco Villanueva", ch: "WhatsApp", s: "PT package", d: "₱2,500", paid: true, sync: "HubSpot" },
-  { n: "Jasmine Lim", ch: "Instagram", s: "Trial class", d: "₱350", paid: false, sync: "Sheets" },
-  { n: "Paolo Reyes", ch: "Messenger", s: "Monthly", d: "₱1,800", paid: true, sync: "HubSpot" },
-  { n: "Bea Cruz", ch: "Instagram", s: "Trial class", d: "₱350", paid: true, sync: "Sheets" },
-];
-const channelIcon: Record<string, string> = {
-  Messenger: "solar:chat-round-dots-bold",
-  WhatsApp: "solar:phone-calling-rounded-bold",
-  Instagram: "solar:camera-bold",
-};
-
-function AgentsLaptop() {
-  return (
-    <div className="flex h-full bg-slate-50">
-      <aside className="flex w-14 flex-col items-center gap-5 border-r border-slate-200 bg-white py-5 text-slate-400">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: ORANGE }}>
-          <Icon icon="solar:bolt-bold" size={16} />
-        </span>
-        {["solar:home-2-linear", "solar:inbox-linear", "solar:calendar-linear", "solar:wallet-money-linear", "solar:settings-linear"].map(
-          (ic, i) => (
-            <Icon key={ic} icon={ic} size={19} className={i === 1 ? "text-slate-900" : ""} />
-          ),
-        )}
-      </aside>
-      <div className="flex-1 px-7 py-5">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-[19px] font-bold">Lead inbox</h3>
-            <p className="text-[12px] text-slate-500">Pulse Fitness · AI agent live on 3 channels</p>
-          </div>
-          <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-700">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Agent online 24/7
-          </span>
-        </div>
-        <div className="mt-5 grid grid-cols-4 gap-3">
-          {[
-            ["Leads today", "48", "+18%"],
-            ["Avg. reply time", "6s", "was 3h"],
-            ["Deposits collected", "₱24,500", "GCash · Maya"],
-            ["Bookings locked", "31", "auto-synced"],
-          ].map(([k, v, s]) => (
-            <div key={k} className="rounded-2xl bg-white p-4 shadow-sm">
-              <p className="text-[11px] text-slate-500">{k}</p>
-              <p className="mt-1 text-[22px] font-bold">{v}</p>
-              <p className="text-[11px]" style={{ color: ORANGE }}>
-                {s}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
-          <div className="grid grid-cols-[1.4fr_1.1fr_1fr_1fr_.9fr] gap-2 border-b border-slate-100 px-5 py-2.5 text-[11px] font-medium text-slate-400">
-            <span>Lead</span>
-            <span>Channel</span>
-            <span>Service</span>
-            <span>Deposit</span>
-            <span>Synced to</span>
-          </div>
-          {leads.map((l) => (
-            <div
-              key={l.n}
-              className="grid grid-cols-[1.4fr_1.1fr_1fr_1fr_.9fr] items-center gap-2 border-b border-slate-50 px-5 py-2.5 text-[12px]"
-            >
-              <b className="font-semibold">{l.n}</b>
-              <span className="flex items-center gap-1.5 text-slate-600">
-                <Icon icon={channelIcon[l.ch]} size={13} style={{ color: ORANGE }} />
-                {l.ch}
-              </span>
-              <span className="text-slate-600">{l.s}</span>
-              <span
-                className={`w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                  l.paid ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
-                }`}
-              >
-                {l.paid ? `${l.d} paid` : "Pending"}
-              </span>
-              <span className="flex items-center gap-1 text-slate-500">
-                <Icon icon="solar:check-circle-bold" size={13} className="text-emerald-500" /> {l.sync}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function AgentsPhone() {
   return (
@@ -408,89 +264,6 @@ function AgentsPhone() {
 
 /* ───────────────────────── Digital Consulting ───────────────────────── */
 
-const workstreams = [
-  { t: "Lead capture & AI agent", start: 0, len: 2 },
-  { t: "CRM + Sheets consolidation", start: 1, len: 3 },
-  { t: "Quote & invoice automation", start: 3, len: 3 },
-  { t: "Ops dashboard & reporting", start: 5, len: 3 },
-];
-
-function ConsultingLaptop() {
-  return (
-    <div className="flex h-full flex-col px-10 py-6">
-      <div className="flex items-start justify-between border-b border-slate-200 pb-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: ORANGE }}>
-            Digital Transformation Roadmap
-          </p>
-          <h3 className="mt-1 text-[24px] font-bold">Northpoint Logistics</h3>
-          <p className="text-[12px] text-slate-500">Prepared after a 1-day audit · 15 pages · Page 6 of 15</p>
-        </div>
-        <span className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-[12px] font-medium">
-          <Icon icon="solar:file-download-linear" size={15} /> Roadmap.pdf
-        </span>
-      </div>
-      <div className="mt-5 grid flex-1 grid-cols-[1fr_1.6fr] gap-7">
-        <div>
-          <p className="text-[13px] font-semibold">Where time is lost today</p>
-          <div className="mt-3 space-y-3.5">
-            {[
-              ["Manual data encoding", 82],
-              ["Quoting & invoicing", 64],
-              ["Lead follow-ups", 58],
-              ["Disconnected SaaS tools", 46],
-            ].map(([k, v]) => (
-              <div key={k as string}>
-                <div className="flex justify-between text-[12px]">
-                  <span className="text-slate-600">{k}</span>
-                  <b>{v}%</b>
-                </div>
-                <div className="mt-1.5 h-2 rounded-full bg-slate-100">
-                  <div className="h-2 rounded-full" style={{ width: `${v}%`, background: ORANGE }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 rounded-2xl bg-orange-50 p-4">
-            <p className="text-[11px] text-slate-500">Projected time saved</p>
-            <p className="text-[26px] font-extrabold" style={{ color: ORANGE }}>
-              18 hrs / week
-            </p>
-          </div>
-        </div>
-        <div>
-          <p className="text-[13px] font-semibold">12-week rollout</p>
-          <div className="mt-3 grid grid-cols-8 border-b border-slate-200 pb-2 text-[11px] text-slate-400">
-            {["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"].map((w) => (
-              <span key={w}>{w}</span>
-            ))}
-          </div>
-          <div className="mt-3 space-y-4">
-            {workstreams.map((w, i) => (
-              <div key={w.t}>
-                <p className="mb-1.5 text-[12px] text-slate-600">{w.t}</p>
-                <div className="grid grid-cols-8">
-                  <div
-                    className="h-6 rounded-md"
-                    style={{
-                      gridColumn: `${w.start + 1} / span ${w.len}`,
-                      background: ORANGE,
-                      opacity: 1 - i * 0.18,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 flex items-center gap-2 text-[12px] text-slate-500">
-            <Icon icon="solar:check-circle-bold" size={14} className="text-emerald-500" /> Architecture blueprint approved before any software spend
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ConsultingPhone() {
   return (
     <div className="flex h-full flex-col bg-slate-50 px-4 pt-2">
@@ -522,7 +295,29 @@ function ConsultingPhone() {
   );
 }
 
+function SoftwarePhone() {
+  return (
+    <div className="flex h-full flex-col bg-slate-50 px-4 py-3">
+      <p className="text-[13px] font-bold">Northpoint OS <span className="font-normal text-slate-400">· Demo</span></p>
+      <h3 className="mt-5 text-[24px] font-bold">My approvals</h3>
+      <p className="text-[12px] text-slate-500">Keep work moving, wherever you are.</p>
+      <div className="mt-5 rounded-2xl bg-white p-4 shadow-sm">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-orange-600">Stock transfer request</span>
+        <h4 className="mt-2 text-[17px] font-bold">ORD-1043</h4>
+        <p className="mt-1 text-[12px] text-slate-500">Warehouse → Pasig branch</p>
+        <div className="my-4 space-y-3 border-y border-slate-100 py-4 text-[12px]">
+          <p className="flex justify-between"><span className="text-slate-500">Items requested</span><b>18 items</b></p>
+          <p className="flex justify-between"><span className="text-slate-500">Stock availability</span><b className="text-emerald-600">In stock</b></p>
+        </div>
+        <div className="rounded-xl py-3 text-center text-[12px] font-semibold text-white" style={{ background: ORANGE }}>Approve transfer</div>
+      </div>
+      <p className="mt-4 flex items-center gap-2 text-[11px] text-slate-500"><Icon icon="solar:shield-check-linear" size={14} /> Every approval logged to your system</p>
+    </div>
+  );
+}
+
 export const screens: Record<ScreenId, { url: string; laptop: ReactNode; phone: ReactNode }> = {
+  software: { url: "demo · northpoint operations", laptop: <SoftwareLaptop />, phone: <SoftwarePhone /> },
   web: { url: "bloomdental.ph", laptop: <WebLaptop />, phone: <WebPhone /> },
   seo: { url: "search · best dentist in makati", laptop: <SeoLaptop />, phone: <SeoPhone /> },
   agents: { url: "ops.pulsefitness.ph/inbox", laptop: <AgentsLaptop />, phone: <AgentsPhone /> },

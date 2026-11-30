@@ -5,48 +5,11 @@ import { useEffect } from "react";
 /** Space left above a section for the fixed navbar. */
 const HEADER_OFFSET = 96;
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-let cancelCurrent: (() => void) | null = null;
-
 function animateTo(y: number) {
-  cancelCurrent?.();
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const end = Math.max(0, Math.min(y, max));
-  const start = window.scrollY;
-  const dist = end - start;
-
-  if (Math.abs(dist) < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo(0, end);
-    return;
-  }
-
-  // Longer trips take a little longer, within limits.
-  const duration = Math.min(1100, Math.max(450, Math.abs(dist) * 0.3));
-  let raf = 0;
-  let t0: number | null = null;
-
-  // Hand control back if the visitor scrolls during the animation.
-  const stop = () => {
-    cancelAnimationFrame(raf);
-    window.removeEventListener("wheel", stop);
-    window.removeEventListener("touchstart", stop);
-    window.removeEventListener("keydown", stop);
-    cancelCurrent = null;
-  };
-  window.addEventListener("wheel", stop, { passive: true });
-  window.addEventListener("touchstart", stop, { passive: true });
-  window.addEventListener("keydown", stop);
-  cancelCurrent = stop;
-
-  const step = (now: number) => {
-    t0 ??= now;
-    const p = Math.min(1, (now - t0) / duration);
-    window.scrollTo(0, start + dist * ease(p));
-    if (p < 1) raf = requestAnimationFrame(step);
-    else stop();
-  };
-  raf = requestAnimationFrame(step);
+  window.scrollTo({
+    top: Math.max(0, y),
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+  });
 }
 
 function scrollToElement(el: HTMLElement) {
@@ -58,7 +21,7 @@ function scrollToElement(el: HTMLElement) {
 
 /**
  * Smoothly animates same-page links (e.g. "/#pricing", "#contact", "/") instead of jumping,
- * and glides to the section when a page is opened with a #hash from another page.
+ * using native browser scrolling, leaving wheel and touch scrolling untouched.
  */
 export default function SmoothScroll() {
   useEffect(() => {
@@ -86,22 +49,8 @@ export default function SmoothScroll() {
 
     document.addEventListener("click", onClick);
 
-    // Arriving from another page with a #hash: start at the top, then glide down.
-    const hash = window.location.hash;
-    let timer: number | undefined;
-    if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) {
-        window.scrollTo(0, 0);
-        timer = window.setTimeout(() => scrollToElement(el), 250);
-      }
-    }
-
-    return () => {
-      document.removeEventListener("click", onClick);
-      window.clearTimeout(timer);
-      cancelCurrent?.();
-    };
+    // Let the browser restore hash positions; do not jump back to the top.
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   return null;

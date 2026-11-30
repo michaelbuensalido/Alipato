@@ -1,6 +1,9 @@
 "use client";
 
+import MotionWords from "./MotionWords";
+
 import { useState } from "react";
+import Link from "next/link";
 import Icon from "./Icon";
 
 export default function Contact() {
@@ -50,39 +53,41 @@ export default function Contact() {
       {/* Ember heat rising from below the footer line. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 left-1/2 h-[560px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_94_26/0.16),rgb(242_19_104/0.05)_55%,transparent)]"
+        className="contact-ember pointer-events-none absolute -bottom-64 left-1/2 h-[560px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_94_26/0.16),rgb(242_19_104/0.05)_55%,transparent)]"
       />
 
       <div className="relative z-10 mx-auto mb-24 w-full max-w-[1440px]">
-        <h2 className="font-condensed mb-12 text-[16vw] font-semibold uppercase leading-[0.86] tracking-[-0.01em] md:text-[11vw] lg:text-[10.5rem]">
+        <h2 data-reveal="heading" className="font-condensed mb-12 text-[16vw] font-semibold uppercase leading-[0.86] tracking-[-0.01em] md:text-[11vw] lg:text-[10.5rem]">
+          <MotionWords>
           <span className="text-outline">Ready to automate?</span>
           <br />
-          <a
-            href="mailto:alipatosolutions@gmail.com"
-            className="text-accent decoration-accent/50 decoration-2 underline-offset-[0.12em] transition-opacity duration-300 hover:underline hover:opacity-90"
+          <Link
+            href="/get-started"
+            className="text-accent transition-opacity duration-300 hover:opacity-90 hover:[&_.motion-word]:underline [&_.motion-word]:decoration-accent/50 [&_.motion-word]:decoration-2 [&_.motion-word]:underline-offset-[0.12em]"
           >
-            Book a free audit.
-          </a>
+            Get started.
+          </Link>
+        </MotionWords>
         </h2>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div data-reveal className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Direct Contact Buttons */}
           <div className="flex flex-wrap items-center gap-3 lg:col-span-7">
             <a
-              href="https://wa.me/639957431885"
+              href="https://wa.me/639634644192"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-canvas transition duration-150 ease-out hover:-translate-y-px hover:brightness-110 active:translate-y-px"
             >
               <Icon icon="solar:chat-round-dots-linear" size={18} />
-              Chat on WhatsApp
+              Contact Sales
             </a>
             <a
-              href="tel:+639957431885"
+              href="tel:+639634644192"
               className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-medium text-fg shadow-[inset_0_0_0_1px_theme(colors.line)] transition duration-150 hover:text-accent hover:shadow-[inset_0_0_0_1px_theme(colors.accent)]"
             >
               <Icon icon="solar:phone-calling-linear" size={18} />
-              +63 995 743 1885
+              +63 963 464 4192
             </a>
             <a
               href="mailto:alipatosolutions@gmail.com"
@@ -158,7 +163,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <footer className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 border-t border-line pt-12 md:grid-cols-4 md:gap-8">
+      <footer data-reveal className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 border-t border-line pt-12 md:grid-cols-4 md:gap-8">
         <div className="col-span-1 md:col-span-2">
           <a href="/" className="group mb-4 inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -200,7 +205,7 @@ export default function Contact() {
             Instant Messaging
           </span>
           <a
-            href="https://wa.me/09634644192"
+            href="https://wa.me/639634644192"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm font-light text-fg/85 transition-colors hover:text-accent"

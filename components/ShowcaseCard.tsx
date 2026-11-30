@@ -29,7 +29,7 @@ export default function ShowcaseCard({
   children,
 }: Props) {
   return (
-    <article className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#141011] text-left">
+    <article className="showcase-card relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#141011] text-left">
       {/* Illustrated header */}
       <div className="relative h-48 shrink-0 overflow-hidden bg-[radial-gradient(120%_90%_at_75%_0%,rgb(255_94_26/0.32),transparent_60%),radial-gradient(90%_80%_at_0%_100%,rgb(242_19_104/0.22),transparent_60%),#1B1314] md:h-52">
         <Icon

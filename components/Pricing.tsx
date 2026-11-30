@@ -1,3 +1,4 @@
+import MotionWords from "./MotionWords";
 import Coverflow from "./Coverflow";
 import Icon from "./Icon";
 import ShowcaseCard from "./ShowcaseCard";
@@ -9,7 +10,6 @@ type Tier = {
   subtitle: string;
   visual: Visual;
   icon: string;
-  featured?: boolean;
   badge?: string;
   turnaround: string;
   bestFor: string;
@@ -19,6 +19,23 @@ type Tier = {
 const tiers: Tier[] = [
   {
     tier: "Tier 01",
+    name: "Custom Software & Systems",
+    visual: "automation",
+    icon: "solar:code-square-linear",
+    subtitle: "Business Software Built Around Your Workflow",
+    turnaround: "Custom scope · Build + ongoing support",
+    bestFor:
+      "Best for businesses outgrowing spreadsheets or off-the-shelf software and needing a system tailored to their operations.",
+    features: [
+      "Custom inventory, order and workflow management",
+      "Internal tools, customer portals and reporting dashboards",
+      "Role-based access and approval workflows",
+      "API integrations and migration from existing data sources",
+      "Deployment, team handover and ongoing maintenance",
+    ],
+  },
+  {
+    tier: "Tier 02",
     name: "Launchpad",
     visual: "web",
     icon: "solar:rocket-2-linear",
@@ -37,7 +54,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    tier: "Tier 02",
+    tier: "Tier 03",
     name: "Search & AI Visibility",
     visual: "seo",
     icon: "solar:map-point-linear",
@@ -54,12 +71,11 @@ const tiers: Tier[] = [
     ],
   },
   {
-    tier: "Tier 03",
+    tier: "Tier 04",
     name: "AI Chat & Payment Suite",
     visual: "chat",
     icon: "solar:chat-round-money-linear",
     subtitle: "Messenger / IG / WhatsApp AI + Auto-Pay",
-    featured: true,
     badge: "Most Popular",
     turnaround: "Setup + monthly",
     bestFor:
@@ -73,7 +89,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    tier: "Tier 04",
+    tier: "Tier 05",
     name: "AI Automation & Operations OS",
     visual: "automation",
     icon: "solar:routing-2-linear",
@@ -90,7 +106,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    tier: "Tier 05",
+    tier: "Tier 06",
     name: "Mobile App Development",
     visual: "mobile",
     icon: "solar:smartphone-linear",
@@ -107,7 +123,7 @@ const tiers: Tier[] = [
     ],
   },
   {
-    tier: "Tier 06",
+    tier: "Tier 07",
     name: "Digital Transformation Audit",
     visual: "audit",
     icon: "solar:document-text-linear",
@@ -126,7 +142,6 @@ const tiers: Tier[] = [
 ];
 
 export default function Pricing() {
-  const featured = Math.max(0, tiers.findIndex((t) => t.featured));
   return (
     <section
       id="pricing"
@@ -134,10 +149,12 @@ export default function Pricing() {
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-8 grid grid-cols-1 items-end gap-8 md:mb-12 lg:grid-cols-12">
-          <h2 className="font-condensed text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:text-[10vw] lg:col-span-8 lg:text-[8.5rem]">
+          <h2 data-reveal="heading" className="font-condensed text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:text-[10vw] lg:col-span-8 lg:text-[8.5rem]">
+          <MotionWords>
             Service <span className="text-outline">Packages</span>
-          </h2>
-          <div className="lg:col-span-4 lg:pb-3">
+          </MotionWords>
+        </h2>
+          <div data-reveal data-reveal-delay="120" className="lg:col-span-4 lg:pb-3">
             <span className="mb-4 hidden text-sm text-muted md:block">
               ({String(tiers.length).padStart(2, "0")} Tiers)
             </span>
@@ -149,9 +166,11 @@ export default function Pricing() {
           </div>
         </div>
 
+        <div data-reveal>
         <Coverflow
+          autoplayMs={4000}
           label="Service packages"
-          initial={featured}
+          initial={0}
           slides={tiers.map((t) => ({
             key: t.tier,
             label: t.name,
@@ -168,6 +187,13 @@ export default function Pricing() {
                   <>
                     <Icon icon="solar:clock-circle-linear" size={16} className="shrink-0 text-accent" />
                     <span>{t.turnaround}</span>
+                    <a
+                      href="#contact"
+                      className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-canvas transition duration-150 hover:-translate-y-px hover:brightness-110"
+                    >
+                      Contact us
+                      <Icon icon="solar:arrow-right-up-linear" size={13} />
+                    </a>
                   </>
                 }
               >
@@ -183,9 +209,10 @@ export default function Pricing() {
             ),
           }))}
         />
+        </div>
 
         <p className="mt-8 text-center text-sm text-muted">
-          Tiers 05–06 (custom apps &amp; advisory): 50% upfront · 50% on launch
+          Custom builds &amp; advisory: 50% upfront · 50% on launch
         </p>
       </div>
     </section>
