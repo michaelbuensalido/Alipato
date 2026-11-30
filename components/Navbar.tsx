@@ -1,23 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 
 const links = [
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "Process" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#pricing", label: "Packages" },
   { href: "/#work", label: "Work" },
   { href: "/#agency", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isGetStarted = pathname === "/get-started";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
   // Highlight the link of the section currently in view.
   useEffect(() => {
+    setActive(null);
     const sections = links
       .map((l) => document.getElementById(l.href.slice(2)))
       .filter((el): el is HTMLElement => el !== null);
@@ -42,7 +47,7 @@ export default function Navbar() {
       io.disconnect();
       topIo?.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -53,7 +58,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-3 top-3 z-50 mx-auto max-w-[1080px] bg-surface/[.86] shadow-[inset_0_0_0_1px_rgba(255,255,255,.07),0_12px_32px_-12px_rgba(0,0,0,.6)] backdrop-blur-md transition-[border-radius] duration-200 sm:inset-x-6 lg:top-5 ${
+      className={`fixed inset-x-3 top-3 z-50 mx-auto max-w-[1220px] bg-surface/[.86] shadow-[inset_0_0_0_1px_rgba(255,255,255,.07),0_12px_32px_-12px_rgba(0,0,0,.6)] backdrop-blur-md transition-[border-radius] duration-200 sm:inset-x-6 lg:top-5 ${
         open ? "rounded-[28px]" : "rounded-full"
       }`}
     >
@@ -70,7 +75,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex"
         >
           {links.map((l) => {
             const isActive = active === l.href.slice(2);
@@ -96,16 +101,25 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="/#contact"
+            href="https://wa.me/639634644192"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-11 items-center whitespace-nowrap rounded-full px-4 text-[14px] font-medium text-fg shadow-[inset_0_0_0_1px_theme(colors.line)] transition duration-150 hover:-translate-y-px hover:text-accent hover:shadow-[inset_0_0_0_1px_theme(colors.accent)] xl:inline-flex"
+          >
+            Contact Sales
+          </a>
+          <Link
+            href="/get-started"
+            aria-current={isGetStarted ? "page" : undefined}
             className="group hidden h-11 items-center gap-2.5 whitespace-nowrap rounded-full bg-accent pl-5 pr-[18px] text-[15px] font-medium text-canvas transition duration-150 ease-out hover:-translate-y-px hover:brightness-110 active:translate-y-px active:scale-[.985] sm:inline-flex"
           >
-            Book a Free Audit
+            Get Started
             <Icon
               icon="solar:arrow-right-up-linear"
               size={17}
               className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </a>
+          </Link>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -122,11 +136,16 @@ export default function Navbar() {
         </div>
       </div>
 
-      {open && (
+      <div className="lg:hidden">
         <div
           id="mobile-menu"
-          className="flex animate-[fadeIn_0.2s_ease-out] flex-col border-t border-line px-5 pb-5 pt-2 lg:hidden"
+          data-open={open}
+          inert={!open}
+          aria-hidden={!open}
+          className="mobile-menu"
         >
+          <div className="min-h-0 overflow-hidden">
+          <div className="flex flex-col border-t border-line px-5 pb-5 pt-2">
           {links.map((l) => (
             <a
               key={l.href}
@@ -137,16 +156,30 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="/#contact"
-            onClick={() => setOpen(false)}
-            className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-medium text-canvas"
-          >
-            Book a Free Audit
-            <Icon icon="solar:arrow-right-up-linear" size={17} />
-          </a>
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <a
+              href="https://wa.me/639634644192"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="inline-flex h-12 items-center justify-center rounded-full text-[13px] font-medium text-fg shadow-[inset_0_0_0_1px_theme(colors.line)]"
+            >
+              Contact Sales
+            </a>
+            <Link
+              href="/get-started"
+              aria-current={isGetStarted ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent text-[13px] font-medium text-canvas"
+            >
+              Get Started
+              <Icon icon="solar:arrow-right-up-linear" size={17} />
+            </Link>
+          </div>
+          </div>
+          </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

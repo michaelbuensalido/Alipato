@@ -1,3 +1,4 @@
+import MotionWords from "./MotionWords";
 const steps = [
   {
     step: "01",
@@ -33,15 +34,17 @@ export default function Process() {
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-16 flex items-end justify-between gap-6 md:mb-24">
-          <h2 className="font-condensed text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:text-[10vw] lg:text-[8.5rem]">
+          <h2 data-reveal="heading" className="font-condensed text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:text-[10vw] lg:text-[8.5rem]">
+          <MotionWords>
             How We <span className="text-outline">Work</span>
-          </h2>
+          </MotionWords>
+        </h2>
           <span className="hidden pb-3 text-sm text-muted md:block">(04 Steps)</span>
         </div>
 
         <ol className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-16 lg:grid-cols-4 lg:gap-8">
-          {steps.map((s) => (
-            <li key={s.step} className="group relative">
+          {steps.map((s, i) => (
+            <li data-reveal data-reveal-delay={i * 100} key={s.step} className="group relative">
               <span
                 aria-hidden="true"
                 className="font-condensed text-outline block text-[7.5rem] font-semibold leading-none transition-colors duration-500 group-hover:text-accent lg:text-[8rem]"
@@ -51,7 +54,7 @@ export default function Process() {
               {/* Pipeline segment: the four steps read as one molten line. */}
               <div aria-hidden="true" className="mt-5 flex items-center gap-3">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
-                <span className="h-px flex-1 bg-gradient-to-r from-accent/80 via-blaze/50 to-flame/20" />
+                <span className="process-line h-px flex-1 bg-gradient-to-r from-accent/80 via-blaze/50 to-flame/20" />
               </div>
               <h3 className="font-condensed mt-7 text-3xl font-semibold uppercase leading-[0.95] text-fg md:text-[2.15rem]">
                 <span className="sr-only">Step {s.step}: </span>

@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
@@ -10,18 +9,15 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main className="flex flex-grow flex-col">
-        <Hero />
-        <Services />
-        <Process />
-        <Pricing />
-        <Work />
-        <Agency />
-        <Marquee />
-        <Contact />
-      </main>
-    </>
+    <main className="flex flex-grow flex-col">
+      <Hero />
+      <Services />
+      <Process />
+      <Pricing />
+      <Work />
+      <Agency />
+      <Marquee />
+      <Contact />
+    </main>
   );
 }

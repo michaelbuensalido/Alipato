@@ -1,7 +1,12 @@
-/** Re-mounts on every route change, so each page fades in. Opacity only: a transform here would break the fixed navbar. */
+import SiteMotion from "@/components/SiteMotion";
+import ScrollScenes from "@/components/ScrollScenes";
+
+/** Reinitialize section motion on navigation without fading the entire page. */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-grow flex-col animate-[pageIn_.6s_cubic-bezier(.22,1,.36,1)_both]">
+    <div className="flex flex-grow flex-col">
+      <SiteMotion />
+      <ScrollScenes />
       {children}
     </div>
   );

@@ -14,20 +14,61 @@ export default function Coverflow({
   slides,
   initial = 0,
   label,
+  autoplayMs = 0,
 }: {
   slides: Slide[];
   initial?: number;
   label: string;
+  autoplayMs?: number;
 }) {
   const n = slides.length;
   // `step` is the signed distance of the last move; it tells wrapping cards which way to exit.
   const [{ active, step }, setNav] = useState({ active: initial, step: 1 });
   const startX = useRef<number | null>(null);
   const prevOffsets = useRef<number[]>([]);
+  const regionRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [restart, setRestart] = useState(0);
+  const [motionEnabled, setMotionEnabled] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const rotationStopped = paused || (reducedMotion && !motionEnabled);
+  const playing = autoplayMs > 0 && n > 1 && !rotationStopped && !keyboardFocused && !dragging && inView && pageVisible;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(preference.matches);
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    syncMotion();
+    syncVisibility();
+    preference.addEventListener("change", syncMotion);
+    document.addEventListener("visibilitychange", syncVisibility);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
+    if (regionRef.current) observer.observe(regionRef.current);
+    return () => {
+      preference.removeEventListener("change", syncMotion);
+      document.removeEventListener("visibilitychange", syncVisibility);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      setNav((previous) => ({ active: (previous.active + 1) % n, step: 1 }));
+    }, Math.max(1000, autoplayMs));
+    return () => window.clearTimeout(timer);
+  }, [playing, active, autoplayMs, n, restart]);
 
   const mod = (v: number) => ((v % n) + n) % n;
   /** Move by k cards (negative = backwards), wrapping around the ends. */
-  const move = (k: number) => k !== 0 && setNav({ active: mod(active + k), step: k });
+  const move = (k: number) => {
+    setRestart((value) => value + 1);
+    if (k !== 0) setNav({ active: mod(active + k), step: k });
+  };
   /** Shortest signed distance from the active card to card i. */
   const distanceTo = (i: number) => {
     const raw = mod(i - active);
@@ -59,17 +100,32 @@ export default function Coverflow({
 
   return (
     <div
+      ref={regionRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKey}
+      onFocusCapture={(event) => {
+        const target = event.target as HTMLElement;
+        setKeyboardFocused(!target.closest("[data-autoplay-control]") && target.matches(":focus-visible"));
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false);
+      }}
       className="rounded-[28px] focus-visible:outline-offset-8"
     >
       <div
         className="relative grid touch-pan-y select-none py-10"
-        onPointerDown={(e) => (startX.current = e.clientX)}
+        onPointerDown={(e) => {
+          setDragging(true);
+          setKeyboardFocused(false);
+          startX.current = e.clientX;
+        }}
+        onPointerCancel={() => { startX.current = null; setDragging(false); }}
+        onPointerLeave={() => { startX.current = null; setDragging(false); }}
         onPointerUp={(e) => {
+          setDragging(false);
           if (startX.current === null) return;
           const dx = e.clientX - startX.current;
           startX.current = null;
@@ -152,7 +208,28 @@ export default function Coverflow({
           <Icon icon="solar:arrow-right-linear" size={18} />
         </button>
       </div>
-      <p className="sr-only" aria-live="polite">
+      {autoplayMs > 0 && n > 1 && (
+        <div className="mt-4 flex justify-center">
+          <button
+            data-autoplay-control
+            type="button"
+            aria-label={rotationStopped ? "Resume automatic slides" : "Pause automatic slides"}
+            onClick={() => {
+              if (rotationStopped) {
+                setPaused(false);
+                setMotionEnabled(true);
+                setKeyboardFocused(false);
+                setRestart((value) => value + 1);
+              } else setPaused(true);
+            }}
+            className="flex items-center gap-2 rounded-full px-3 py-2 text-xs text-muted transition-colors hover:text-accent"
+          >
+            <Icon icon={rotationStopped ? "solar:play-bold" : "solar:pause-bold"} size={12} />
+            {rotationStopped ? "Resume slideshow" : "Pause slideshow"}
+          </button>
+        </div>
+      )}
+      <p className="sr-only" aria-live={playing ? "off" : "polite"}>
         {`${active + 1} of ${n}: ${slides[active].label}`}
       </p>
     </div>

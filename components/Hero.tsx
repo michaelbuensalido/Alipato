@@ -13,7 +13,7 @@ const headline =
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden border-b border-line/60 bg-canvas">
-      <div className="container-inline relative isolate mx-auto flex min-h-[100svh] flex-col px-5 pb-10 pt-32 sm:px-8 md:min-h-0 md:pb-14 md:pt-36 lg:block lg:aspect-[1440/900] lg:min-h-0 lg:w-[min(100%,max(160svh,1024px))] lg:p-0">
+      <div data-scroll-scene="hero" className="container-inline relative isolate mx-auto flex min-h-[100svh] flex-col px-5 pb-10 pt-32 sm:px-8 md:min-h-0 md:pb-14 md:pt-36 lg:block lg:aspect-[1440/900] lg:min-h-0 lg:w-[min(100%,max(160svh,1024px))] lg:p-0">
         <MoltenSphere />
 
         {/* Headline: a solid copy under the sphere and an outline copy over it. */}
@@ -21,17 +21,17 @@ export default function Hero() {
           data-sphere-anchor
           className="relative lg:absolute lg:left-[6.25cqw] lg:top-[14.86cqw]"
         >
-          <h1 className={`${headline} relative z-[2] animate-rise`}>
+          <h1 className={`${headline} hero-lines relative z-[2]`}>
             <span className="block">
               <span className="text-fg">Digital</span>{" "}
               <span className="block text-outline lg:inline">Growth,</span>
             </span>
             <span className="block text-fg">Engineered</span>
             <span className="block">
-              <span className="text-molten">For Scale</span>
+              <span className="text-molten hero-gradient">For Scale</span>
             </span>
           </h1>
-          <div aria-hidden="true" className={`${headline} pointer-events-none absolute inset-0 z-[4] animate-rise`}>
+          <div aria-hidden="true" className={`${headline} pointer-events-none absolute inset-0 z-[4] hero-lines`}>
             <span className="block">
               <span className="text-outline">Digital</span>{" "}
               <span className="block text-outline lg:inline">Growth,</span>
@@ -50,18 +50,7 @@ export default function Hero() {
             A digital growth and IT solutions partner building automated client
             acquisition and operations pipelines for SMEs.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:gap-x-5 min-[1400px]:flex-nowrap">
-            <a
-              href="#contact"
-              className="group inline-flex h-[46px] items-center gap-2.5 whitespace-nowrap rounded-full bg-accent pl-[22px] pr-5 text-[15px] font-medium text-canvas transition duration-150 ease-out hover:-translate-y-px hover:brightness-110 active:translate-y-px active:scale-[.985]"
-            >
-              Book a Free Audit
-              <Icon
-                icon="solar:arrow-right-up-linear"
-                size={17}
-                className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
+          <div className="mt-7">
             <a
               href="#services"
               className="group relative inline-flex h-[46px] items-center gap-2 whitespace-nowrap text-[15px] font-medium text-fg"

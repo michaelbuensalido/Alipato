@@ -1,3 +1,4 @@
+import MotionWords from "./MotionWords";
 const stats = [
   { value: "<7", label: "Days to launch" },
   { value: "24/7", label: "AI lead response" },
@@ -27,7 +28,7 @@ export default function Agency() {
         aria-hidden="true"
         viewBox="0 0 1440 600"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full text-fg/[.08]"
+        className="agency-contours pointer-events-none absolute inset-0 h-full w-full text-fg/[.08]"
         fill="none"
         stroke="currentColor"
       >
@@ -36,12 +37,14 @@ export default function Agency() {
       </svg>
 
       <div className="relative mx-auto max-w-[1440px]">
-        <h2 className="font-condensed mb-14 text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:mb-20 md:text-[10vw] lg:text-[8.5rem]">
+        <h2 data-reveal="heading" className="font-condensed mb-14 text-[15vw] font-semibold uppercase leading-[0.84] tracking-[-0.01em] md:mb-20 md:text-[10vw] lg:text-[8.5rem]">
+          <MotionWords>
           Developer-Led <span className="text-outline">by Design</span>
+        </MotionWords>
         </h2>
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
-          <p className="max-w-md text-lg font-light leading-relaxed text-muted lg:col-span-5 lg:text-xl">
+          <p data-reveal className="max-w-md text-lg font-light leading-relaxed text-muted lg:col-span-5 lg:text-xl">
             We are a digital growth and IT solutions partner led by developers,
             not a bloated traditional agency. We embed AI across the whole
             business lifecycle, so small and medium businesses get fast,
@@ -49,8 +52,10 @@ export default function Agency() {
           </p>
 
           <div className="lg:col-span-7">
-            {markets.map((m) => (
+            {markets.map((m, i) => (
               <div
+                data-reveal
+                data-reveal-delay={i * 120}
                 key={m.name}
                 className="grid grid-cols-[6.25rem_1fr] gap-4 border-t border-line py-8 last:border-b sm:grid-cols-[9rem_1fr] sm:gap-8 md:py-10"
               >

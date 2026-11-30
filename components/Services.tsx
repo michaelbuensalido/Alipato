@@ -1,5 +1,7 @@
 "use client";
 
+import MotionWords from "./MotionWords";
+
 import { useState } from "react";
 import DeviceMockup from "./DeviceMockup";
 import Icon from "./Icon";
@@ -48,6 +50,16 @@ const services: Service[] = [
     color: "#F21368",
   },
   {
+    id: "software",
+    title: "Custom Software & Systems",
+    description:
+      "Software built around how your business works: inventory and order management, internal tools, customer portals and reporting dashboards that connect your team and existing systems.",
+    tags: ["Internal tools & portals", "Inventory & orders", "API integrations", "Role-based access"],
+    meta: "Scoped to your workflow · Build, launch & support",
+    icon: "solar:code-square-linear",
+    color: "#FF5E1A",
+  },
+  {
     id: "consulting",
     title: "Digital Consulting",
     description:
@@ -73,16 +85,19 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="overflow-x-clip bg-canvas px-5 py-24 sm:px-8 md:py-32 lg:px-[6.25vw]"
+      className="service-sheet relative z-10 overflow-x-clip bg-canvas px-5 py-24 sm:px-8 md:py-32 lg:px-[6.25vw]"
     >
       <div className="mx-auto max-w-[1440px]">
-        <h2 className="font-condensed text-outline mb-12 text-[22vw] font-semibold uppercase leading-[0.82] tracking-[-0.01em] md:mb-16 md:text-[15vw] lg:text-[11rem]">
+        <h2 data-reveal="heading" className="font-condensed text-outline mb-12 text-[22vw] font-semibold uppercase leading-[0.82] tracking-[-0.01em] md:mb-16 md:text-[15vw] lg:text-[11rem]">
+          <MotionWords>
           Services
+        </MotionWords>
         </h2>
 
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Stacked service cards */}
           <div
+            data-reveal
             className="grid lg:col-span-5"
             style={{ paddingBottom: depth * STEP_Y }}
           >
@@ -129,7 +144,7 @@ export default function Services() {
                         <Icon icon={s.icon} size={18} />
                       </span>
                       <span
-                        className={`font-condensed truncate text-[1.35rem] font-semibold uppercase tracking-[0.02em] transition-colors md:text-2xl ${
+                        className={`min-w-0 font-condensed text-[1.15rem] leading-tight font-semibold uppercase tracking-[0.02em] transition-colors md:text-2xl ${
                           isActive ? "text-fg" : "text-fg/70"
                         }`}
                       >
@@ -172,13 +187,17 @@ export default function Services() {
           </div>
 
           {/* Device mockup showing the active service */}
-          <div className="order-first lg:order-none lg:col-span-7">
+          <div data-reveal data-reveal-delay="120" className="order-first lg:order-none lg:col-span-7">
+            <div data-scroll-scene="depth">
+            <div className="device-float">
             <DeviceMockup
               screenKey={current.id}
               url={screen.url}
               laptop={screen.laptop}
               phone={screen.phone}
             />
+            </div>
+            </div>
             <p className="sr-only" aria-live="polite">
               Showing an example of {current.title}
             </p>
