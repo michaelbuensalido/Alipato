@@ -10,17 +10,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Nexus Architect",
-    category: "Portfolio Website",
-    summary: "A portfolio site for an architecture studio, built around full-bleed project imagery.",
-    image: "/images/architecture.png",
-    href: "#",
-    tint: "#DCD6F7",
+    title: "Ultimate Livelihood",
+    category: "Client Website",
+    summary: "Our first client website. Explore Ultimate Livelihood online.",
+    image: "/images/ultimate-livelihood.png",
+    href: "https://ultimatelivelihood.com",
+    tint: "#FBEFD9",
   },
   {
     title: "Bull's Restaurant",
     category: "Business Website",
-    summary: "A restaurant website with the menu, location and reservations a tap away.",
+    summary:
+      "A restaurant website with the menu, location and reservations a tap away.",
     image: "/images/restaurant.png",
     href: "#",
     tint: "#D7F3DA",
@@ -28,7 +29,8 @@ export const projects: Project[] = [
   {
     title: "Linea Architects",
     category: "Portfolio Website",
-    summary: "A minimal interior and architecture portfolio with a calm, editorial layout.",
+    summary:
+      "A minimal interior and architecture portfolio with a calm, editorial layout.",
     image: "/images/interior.png",
     href: "#",
     tint: "#FBEFD9",
@@ -36,7 +38,8 @@ export const projects: Project[] = [
   {
     title: "Electria",
     category: "Business Website",
-    summary: "A service business website that turns visitors into quote requests.",
+    summary:
+      "A service business website that turns visitors into quote requests.",
     image: "/images/electric.png",
     href: "#",
     tint: "#FFDCCB",
