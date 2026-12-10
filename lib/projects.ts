@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     title: "Ultimate Livelihood",
     category: "Client Website",
-    summary: "Our first client website. Explore Ultimate Livelihood online.",
+    summary: "Explore Ultimate Livelihood online.",
     image: "/images/ultimate-livelihood.png",
     href: "https://ultimatelivelihood.com",
     tint: "#FBEFD9",
