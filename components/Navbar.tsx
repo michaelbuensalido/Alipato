@@ -9,6 +9,7 @@ const links = [
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "Process" },
   { href: "/#pricing", label: "Packages" },
+  { href: "/ai-receptionist", label: "AI Receptionist" },
   { href: "/#work", label: "Work" },
   { href: "/#agency", label: "About" },
   { href: "/#contact", label: "Contact" },
@@ -78,13 +79,13 @@ export default function Navbar() {
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex"
         >
           {links.map((l) => {
-            const isActive = active === l.href.slice(2);
+            const isActive = l.href.startsWith("/#") ? active === l.href.slice(2) : pathname === l.href;
             return (
               <a
                 key={l.href}
                 href={l.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`group relative py-2.5 text-sm transition-colors duration-150 hover:text-fg ${
+                className={`group relative whitespace-nowrap py-2.5 text-sm transition-colors duration-150 hover:text-fg ${
                   isActive ? "text-fg" : "text-fg/[.74]"
                 }`}
               >

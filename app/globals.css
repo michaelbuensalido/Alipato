@@ -148,3 +148,6 @@
     animation-delay: 0ms !important;
   }
 }
+
+/* Ember form shows the reCAPTCHA notice with links, so the floating badge can hide (allowed by Google). */
+.grecaptcha-badge { visibility: hidden; }

@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
+import EmberWidget from "@/components/EmberWidget";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -71,6 +72,7 @@ export default function RootLayout({
         <SmoothScroll />
         <Navbar />
         {children}
+        <EmberWidget />
       </body>
     </html>
   );
