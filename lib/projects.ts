@@ -18,13 +18,13 @@ export const projects: Project[] = [
     tint: "#FBEFD9",
   },
   {
-    title: "Bull's Restaurant",
-    category: "Business Website",
+    title: "Miki Cabagan",
+    category: "Client Website",
     summary:
-      "A restaurant website with the menu, location and reservations a tap away.",
-    image: "/images/restaurant.png",
-    href: "#",
-    tint: "#D7F3DA",
+      "A fresh miki noodle website with pricing, cooking guide and Messenger ordering.",
+    image: "/images/miki-cabagan.png",
+    href: "https://www.mikicabagan.com",
+    tint: "#F6DCD8",
   },
   {
     title: "Linea Architects",

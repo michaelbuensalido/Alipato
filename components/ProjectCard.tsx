@@ -6,11 +6,14 @@ const DOTS =
 
 /** Square-cornered project card: pastel screenshot panel over a light body. */
 export default function ProjectCard({ project: p, className = "", revealDelay = 0 }: { project: Project; className?: string; revealDelay?: number }) {
+  const isExternal = p.href.startsWith("http");
   return (
     <a
       data-reveal="card"
       data-reveal-delay={revealDelay}
       href={p.href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className={`group relative flex flex-col bg-[#FBF9F7] text-[#1A1214] transition duration-300 ease-out hover:z-10 hover:-translate-y-2 hover:shadow-[0_30px_50px_-22px_rgba(0,0,0,.95),0_0_0_2px_theme(colors.accent)] focus-visible:z-10 focus-visible:outline-offset-0 ${className}`}
     >
       {/* Screenshot panel */}
